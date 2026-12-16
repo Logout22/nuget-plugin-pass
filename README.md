@@ -8,8 +8,8 @@ No more cleartext `<packageSourceCredentials>` in `NuGet.Config`.
 
 ## Install
 
-Requires .NET SDK 9.0.200+ (NuGet 6.13+), which discovers credential providers on
-`PATH` named `nuget-plugin-*`.
+Requires the .NET 10 runtime, and a .NET SDK 9.0.200+ (NuGet 6.13+) for restores:
+those SDKs discover credential providers on `PATH` named `nuget-plugin-*`.
 
 ```sh
 dotnet tool install --global PassCredentialProvider
