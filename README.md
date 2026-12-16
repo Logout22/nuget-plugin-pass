@@ -96,3 +96,7 @@ dotnet pack src/PassCredentialProvider -c Release -o artifacts
 
 CI builds on Linux, macOS and Windows, and runs an end-to-end smoke test against a
 throwaway pass store.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
