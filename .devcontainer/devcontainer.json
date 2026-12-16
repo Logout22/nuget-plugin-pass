@@ -1,0 +1,20 @@
+{
+	"name": "Nuget credential pass",
+	"image": "mcr.microsoft.com/devcontainers/base:noble",
+
+	"features": {
+		"ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+		"ghcr.io/devcontainers/features/python:1": {}
+	},
+
+	"runArgs": ["--network=host"],
+
+	"containerEnv": {
+		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+	},
+
+	"mounts": [
+		"source=${localEnv:HOME}/.claude,target=/home/vscode/.claude,type=bind",
+		"source=/tmp,target=/tmp,type=bind"
+	]
+}
