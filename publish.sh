@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Creates a PRIVATE GitHub repo from this folder and pushes it.
-# Usage: ./publish-private.sh [repo-name]   (default: nuget-plugin-pass)
+# Creates a public GitHub repo from this folder and pushes it.
+# Usage: ./publish.sh [repo-name]   (default: nuget-plugin-pass)
 set -euo pipefail
 
 name="${1:-nuget-plugin-pass}"
@@ -15,5 +15,5 @@ if [ ! -d .git ]; then
   git commit -q -m "Initial commit: pass-backed NuGet credential provider"
 fi
 
-gh repo create "$name" --private --source=. --remote=origin --push
+gh repo create "$name" --public --source=. --remote=origin --push
 gh repo view --web
