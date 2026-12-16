@@ -67,7 +67,19 @@ this tool is pass-first.
 
 NuGet runs the provider without a terminal, so a curses pinentry cannot prompt.
 Use a graphical pinentry, or make sure gpg-agent has the key cached (for example by
-running `pass show` once) before a restore.
+running `pass show` once) before a restore. If the key is neither cached nor
+unlockable, the lookup fails within a second or two and NuGet reports a 401. It does
+not hang. The reason goes to the log (`NUGET_PASS_LOG_PATH`).
+
+Outside a graphical session (no `DISPLAY`, for example over SSH, in a container or
+in CI), GCM's gpg store refuses to run unless `GPG_TTY` is set:
+
+```sh
+export GPG_TTY=$(tty)   # in your shell profile
+```
+
+Where there is no terminal at all and the key is passphrase-less or already cached,
+any value works, for example `GPG_TTY=/dev/null`.
 
 ## Legacy plugin folder (SDK < 9.0.200)
 

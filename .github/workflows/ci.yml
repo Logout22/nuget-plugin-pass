@@ -33,6 +33,10 @@ jobs:
   pass-smoke:
     needs: build
     runs-on: ubuntu-latest
+    env:
+      # GCM's gpg store refuses to run without GPG_TTY outside a desktop session.
+      # The CI key has no passphrase, so pinentry never needs a real terminal.
+      GPG_TTY: /dev/null
     steps:
       - uses: actions/setup-dotnet@v4
         with:
