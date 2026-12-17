@@ -11,13 +11,8 @@ No more cleartext `<packageSourceCredentials>` in `NuGet.Config`.
 Requires the .NET 10 runtime, and a .NET SDK 9.0.200+ (NuGet 6.13+) for restores:
 those SDKs discover credential providers on `PATH` named `nuget-plugin-*`.
 
-The package is not on nuget.org yet, so build it from source (needs the .NET 10 SDK):
-
 ```sh
-git clone https://github.com/Logout22/nuget-plugin-pass
-cd nuget-plugin-pass
-dotnet pack src/PassCredentialProvider -c Release -o artifacts
-dotnet tool install --global nuget-plugin-pass --add-source ./artifacts
+dotnet tool install --global nuget-plugin-pass
 ```
 
 Make sure `~/.dotnet/tools` is on your `PATH`.
