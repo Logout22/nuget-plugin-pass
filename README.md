@@ -81,12 +81,6 @@ export GPG_TTY=$(tty)   # in your shell profile
 Where there is no terminal at all and the key is passphrase-less or already cached,
 any value works, for example `GPG_TTY=/dev/null`.
 
-## Legacy plugin folder (SDK < 9.0.200)
-
-Copy the published output to
-`~/.nuget/plugins/netcore/PassCredentialProvider/PassCredentialProvider.dll`,
-or point `NUGET_NETCORE_PLUGIN_PATHS` at that DLL.
-
 ## Build
 
 ```sh
