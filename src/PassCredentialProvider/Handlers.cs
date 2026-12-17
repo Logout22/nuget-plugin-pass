@@ -11,7 +11,8 @@ internal abstract class RequestHandler<TRequest, TResponse> : IRequestHandler
     public async Task HandleResponseAsync(
         IConnection connection, Message message, IResponseHandler responseHandler, CancellationToken cancellationToken)
     {
-        var request = MessageUtilities.DeserializePayload<TRequest>(message);
+        var request = MessageUtilities.DeserializePayload<TRequest>(message)
+            ?? throw new InvalidOperationException($"{message.Method} request without a payload.");
         var response = await HandleAsync(request, cancellationToken).ConfigureAwait(false);
         await responseHandler.SendResponseAsync(message, response, cancellationToken).ConfigureAwait(false);
     }
