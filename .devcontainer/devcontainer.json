@@ -1,5 +1,5 @@
 {
-	"name": "Nuget credential pass",
+	"name": "Nuget plugin pass",
 	"image": "mcr.microsoft.com/devcontainers/base:noble",
 
 	"features": {
