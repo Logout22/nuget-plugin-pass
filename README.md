@@ -17,7 +17,7 @@ The package is not on nuget.org yet, so build it from source (needs the .NET 10 
 git clone https://github.com/Logout22/nuget-plugin-pass
 cd nuget-plugin-pass
 dotnet pack src/PassCredentialProvider -c Release -o artifacts
-dotnet tool install --global PassCredentialProvider --add-source ./artifacts
+dotnet tool install --global nuget-plugin-pass --add-source ./artifacts
 ```
 
 Make sure `~/.dotnet/tools` is on your `PATH`.

@@ -55,7 +55,7 @@ jobs:
 
       - name: Install tool
         run: |
-          dotnet tool install --global PassCredentialProvider --add-source ./artifacts --version 0.1.0
+          dotnet tool install --global nuget-plugin-pass --add-source ./artifacts --version 0.1.0
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
 
       - name: Store and resolve a credential
