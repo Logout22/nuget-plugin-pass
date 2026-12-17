@@ -102,6 +102,24 @@ dotnet pack src/PassCredentialProvider -c Release -o artifacts
 CI builds on Linux, macOS and Windows, and runs an end-to-end smoke test against a
 throwaway pass store.
 
+## Release
+
+Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yml`. It tests, packs version
+`X.Y.Z` and pushes it to nuget.org through
+[Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing),
+so no API key is stored. One-time setup:
+
+1. On nuget.org, add a trusted publishing policy for repository
+   `Logout22/nuget-plugin-pass` and workflow file `release.yml`.
+2. In the GitHub repo settings, add an Actions variable `NUGET_USER` with your
+   nuget.org username.
+
+```sh
+git tag v0.1.0 && git push origin v0.1.0
+```
+
+nuget.org versions cannot be deleted, only unlisted.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
